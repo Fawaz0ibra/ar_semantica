@@ -1,0 +1,7 @@
+.env
+.env.*
+data/
+*.pdf
+*.parquet
+.venv/
+__pycache__/

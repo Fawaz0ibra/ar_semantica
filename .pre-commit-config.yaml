@@ -1,0 +1,18 @@
+# Checks that run on every `git commit`, before the commit is created.
+# Set up once per clone:  pre-commit install
+# Each rev is a commit hash, not a tag: a tag can be moved to other code, a hash can't.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks  # blocks the commit if the changes contain a key or token
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files  # blocks files over 500 kB: data and model weights stay out of git
+      - id: end-of-file-fixer        # every file ends with exactly one newline
+      - id: trailing-whitespace      # removes invisible spaces at line ends
+      - id: check-merge-conflict     # blocks leftover <<<<<<< markers from a merge
+      - id: check-yaml               # YAML files must parse
+      - id: check-toml               # TOML files (like pyproject.toml) must parse
